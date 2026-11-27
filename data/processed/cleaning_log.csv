@@ -1,0 +1,10 @@
+step,result
+Rows in raw export,3698
+Dates converted from dd/mm/yyyy,611
+Channel spellings merged,14 -> 4
+Exact duplicate rows removed,120
+Rows removed (clicks > impressions),15
+Missing clicks filled,40
+Missing spend filled,40
+Missing revenue filled,40
+Rows in clean dataset,3563
