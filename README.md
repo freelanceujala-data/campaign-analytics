@@ -49,13 +49,13 @@ A digital marketing team runs **six campaigns across four channels**. Before pla
 
 ```mermaid
 flowchart LR
-    A["📥 Raw export<br/>3,698 rows<br/><i>messy CSV</i>"] --> B["🧹 Clean & validate<br/><b>Python + Pandas</b><br/>clean_data.py"]
-    B --> C["🗄️ SQLite database<br/>3,563 clean rows<br/>+ KPI columns"]
-    C --> D["🔎 SQL analysis<br/>analysis_queries.sql"]
-    D --> E["📈 Charts<br/>Matplotlib"]
-    D --> F["📗 Excel KPI report<br/>8 sheets"]
-    C --> G["🖼️ Dashboard<br/>dashboard.png"]
-    C -.-> H["📊 Power BI<br/>(optional)"]
+    A["Raw export<br/>3,698 messy rows"] --> B["Clean and validate<br/>Python + Pandas"]
+    B --> C["SQLite database<br/>3,563 clean rows"]
+    C --> D["SQL analysis<br/>6 queries"]
+    D --> E["Charts<br/>Matplotlib"]
+    D --> F["Excel KPI report<br/>8 sheets"]
+    C --> G["Dashboard<br/>dashboard.png"]
+    C -.-> H["Power BI<br/>optional"]
 ```
 
 ### Step 1: Cleaning the data (Python + Pandas)
