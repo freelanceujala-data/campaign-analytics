@@ -1,0 +1,48 @@
+name: Run analytics pipeline
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run the full pipeline
+        run: bash run_all.sh
+
+      - name: Check outputs were produced
+        run: |
+          test -s data/raw/ad_platform_export.csv
+          test -s data/processed/campaigns_clean.csv
+          test -s data/processed/marketing.db
+          test -s reports/campaign_report.xlsx
+          test -s reports/dashboard.png
+          test -s assets/banner.png
+          ls reports/charts/*.png
+
+      - name: Save data, reports and charts to the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add data reports assets
+          if git diff --cached --quiet; then
+            echo "Outputs unchanged"
+          else
+            git commit -m "Update data, reports and charts [automated]"
+            git push
+          fi
